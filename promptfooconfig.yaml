@@ -1,0 +1,41 @@
+# promptfoo configuration for CrewAI Evaluation
+# Run with: npx promptfoo eval
+
+prompts: [eval_prompts.txt]
+
+providers:
+  - id: ollama:qwen3.5:4b
+    config:
+      temperature: 0.2
+  - id: ollama:qwen3.5:latest
+    config:
+      temperature: 0.2
+
+tests:
+  # Case 1: Market News Scout
+  - vars:
+      topic: "Iran war impact on global stock markets"
+      role: "Global Market News Scout"
+      goal: "Search for the most recent and impactful news regarding how {topic} has affected global stock markets."
+      backstory: "You are a sharp financial journalist who tracks geopolitical events and their immediate market impact."
+      task_description: "Search DuckDuckGo for the most recent and impactful news about: {topic}. Provide a concise summary of the top 6–8 key narratives with source URLs."
+      expected_output: "A structured list of 6–8 key market narratives about {topic}, each with: headline, summary, and URL."
+    assert:
+      - type: length
+        threshold: 100
+      - type: contains
+        value: "http"
+
+  # Case 2: Indian Market Analyst
+  - vars:
+      topic: "US Fed rate hike impact on India"
+      role: "Indian Stock Market Analyst"
+      goal: "Fetch and analyze exact 5-day percentage changes for Indian market indices and top stocks."
+      backstory: "You are a senior equity analyst at a Mumbai-based investment bank specializing in NSE and BSE."
+      task_description: "Using the Yahoo Finance tool, fetch real 5-day price data for Indian markets: ^NSEI, ^BSESN, ^NSEBANK."
+      expected_output: "A data table with exact 5-day % change and current price for the indices."
+    assert:
+      - type: contains-any
+        value: ["Nifty", "Sensex", "NSE"]
+      - type: contains
+        value: "|" # Table format check

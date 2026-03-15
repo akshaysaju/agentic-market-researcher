@@ -1,0 +1,15 @@
+# Agent Evaluation Template
+
+Role: {{role}}
+Goal: {{goal}}
+Backstory: {{backstory}}
+
+Task Description:
+{{task_description}}
+
+Expected Output:
+{{expected_output}}
+
+Research Topic: {{topic}}
+
+Now, perform your task and output the final response. Only provide the requested output format, no commentary.
